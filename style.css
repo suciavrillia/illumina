@@ -1,0 +1,1626 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+/* ================= ROOT ================= */
+:root {
+  --primary: #7da2ff;
+  --primary-dark: #5f85ff;
+  --bg: #f6f9ff;
+  --text: #1e293b;
+  --subtext: #64748b;
+  --card: #ffffff;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #f6f9ff, #eef2ff);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+}
+
+.navbar nav a {
+  margin-left: 28px;
+  text-decoration: none;
+  color: var(--subtext);
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: var(--primary);
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+/* NAV RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* SEARCH */
+.search {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #eef2ff;
+  outline: none;
+  width: 180px;
+  transition: 0.3s;
+}
+
+.search:focus {
+  width: 220px;
+  background: white;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* CART ICON */
+.cart-icon {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  position: relative;
+}
+
+#cartCount {
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+/* ACTIVE NAV */
+.nav-menu a.active {
+  color: var(--primary);
+}
+
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 100px 60px;
+  gap: 40px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 18px 0;
+  color: var(--subtext);
+  max-width: 400px;
+}
+
+.hero img {
+  width: 420px;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.hero button {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(125,162,255,0.35);
+}
+
+.hero-btn {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.btn-secondary {
+  background: #eef2ff;
+  color: #5f85ff;
+}
+
+.hero-info {
+  display: flex;
+  gap: 25px;
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--subtext);
+}
+
+/* ================= SECTION ================= */
+section {
+  padding: 80px 60px;
+}
+
+/* ================= PRODUK ================= */
+.produk h2 {
+  font-size: 30px;
+  margin-bottom: 40px;
+}
+
+.produk-header {
+  margin-bottom: 30px;
+}
+
+.produk-header h2 {
+  font-size: 28px;
+}
+
+.produk-header p {
+  color: var(--subtext);
+  margin-top: 5px;
+}
+
+.produk-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 25px;
+}
+
+/* FILTER */
+.produk-tools {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.produk-tools select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #eef2ff;
+  cursor: pointer;
+}
+
+/* KATEGORI */
+.kategori-bar {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 10px;
+  flex-wrap: wrap;
+}
+
+.kategori-bar button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #eef2ff;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 13px;
+}
+
+.kategori-bar button:hover,
+.kategori-bar button.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* GRID */
+.kategori-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 15px;
+  transition: 0.3s;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 18px;
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+  font-size: 16px;
+}
+
+.card p {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.card button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #eef2ff;
+  color: var(--primary-dark);
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 5px 15px rgba(125,162,255,0.3);
+}
+
+/* ================= DETAIL ================= */
+.detail-page {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 60px;
+}
+
+.detail-left img {
+  width: 420px;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.detail-right {
+  max-width: 420px;
+}
+
+.price {
+  color: var(--primary);
+  font-size: 26px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.desc {
+  color: var(--subtext);
+  margin-bottom: 20px;
+}
+
+.qty {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.qty button {
+  padding: 8px 14px;
+  border: none;
+  background: #eef2ff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.qty button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* BUTTON */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 15px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(125,162,255,0.3);
+}
+
+/* ================= CART ================= */
+.cart-page {
+  padding: 80px 60px;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  align-items: center;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.cart-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.cart-summary {
+  margin-top: 30px;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ================= CHECKOUT ================= */
+.checkout-page {
+  display: flex;
+  gap: 40px;
+}
+
+.checkout-left,
+.checkout-right {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  min-height: 300px;
+}
+
+/* FORM */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form input,
+.form select {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #eef2ff;
+}
+
+.form input:focus,
+.form select:focus {
+  outline: none;
+  background: white;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* ================= EXTRA ================= */
+.trust {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.about {
+  max-width: 500px;
+}
+
+.footer {
+  padding: 40px 60px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* EMPTY */
+.empty-state {
+  display: none;
+  text-align: center;
+  margin-top: 40px;
+  color: #64748b;
+}
+
+/* BACK LINK */
+.back-link {
+  text-decoration: none;
+  color: var(--subtext);
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+/* ================= BACK TO TOP ================= */
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #7da2ff;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  display: none;
+  cursor: pointer;
+}
+/* ================= TRUST SECTION (UPGRADE) ================= */
+.trust-section {
+  padding: 80px 60px;
+  background: linear-gradient(180deg, #eef2ff, #f6f9ff);
+}
+
+/* container jadi grid biar rapi */
+.trust-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+/* card utama */
+.trust-card {
+  background: white;
+  padding: 28px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,0,0,0.05);
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+/* hover biar hidup */
+.trust-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+/* icon */
+.trust-card .icon {
+  font-size: 26px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* judul */
+.trust-card h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+/* deskripsi */
+.trust-card p {
+  color: var(--subtext);
+  font-size: 14px;
+}
+
+/* efek glow biar ga flat */
+.trust-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: rgba(125,162,255,0.15);
+  border-radius: 50%;
+  top: -40px;
+  right: -40px;
+}
+
+/* ===== OPTIONAL: BIAR NAIK KE ATAS (OVERLAP HERO) ===== */
+.trust-section {
+  margin-top: -40px;
+  position: relative;
+  z-index: 2;
+}
+
+.kategori-section { padding: 80px 60px; }
+.kategori-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 25px; }
+
+.kategori-card {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.kategori-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+.kategori-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* ================= CART ================= */
+.cart-page {
+  padding: 80px 60px;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  align-items: center;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: 0.3s;
+}
+
+.cart-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-info h4 {
+  margin-bottom: 5px;
+}
+
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cart-qty button {
+  padding: 5px 10px;
+  border: none;
+  background: #eef2ff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cart-qty button:hover {
+  background: #7da2ff;
+  color: white;
+}
+
+.cart-right {
+  text-align: right;
+}
+
+.remove-btn {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #ff4d4f;
+  font-size: 14px;
+}
+
+.kategori-bar button::after,
+.kategori-bar a::after {
+  display: none !important;
+  content: none !important;
+}
+
+button {
+  cursor: pointer;
+}
+
+.btn-primary {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.checkout-btn {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(125,162,255,0.3);
+}
+
+/* ===== FIX KATEGORI LINK ===== */
+.kategori-card {
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+}
+
+.kategori-card:visited {
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.kategori-card h3 {
+  margin: 5px 0;
+  font-size: 17px;
+}
+
+.kategori-card p {
+  color: var(--subtext);
+  font-size: 14px;
+}
+
+/* ===== UPGRADE FILTER & KATEGORI ===== */
+
+.produk-tools select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #eef2ff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.produk-tools select:hover {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.kategori-bar button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #eef2ff;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 13px;
+}
+
+.kategori-bar button:hover {
+  transform: translateY(-2px);
+  background: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.kategori-bar button.active {
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  box-shadow: 0 6px 15px rgba(125,162,255,0.3);
+}
+
+.produk-header {
+  margin-bottom: 20px;
+}
+
+.kategori-bar {
+  margin-top: 20px;
+}
+
+/* ===== UPGRADE KATEGORI BIAR GA FLAT ===== */
+
+.kategori-bar {
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kategori-bar button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.25s ease;
+}
+
+.kategori-bar button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  background: white;
+}
+
+.kategori-bar button.active {
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 20px rgba(125,162,255,0.35);
+}
+
+.produk-tools select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.produk-tools select:hover {
+  background: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* Center filter & kategori */
+.produk-tools,
+.kategori-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* biar ada jarak rapi */
+.produk-tools {
+  gap: 12px;
+}
+
+.kategori-bar {
+  gap: 10px;
+}
+
+/* Center header */
+.produk-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Judul utama */
+.produk-header h2 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+/* Subtext */
+.produk-header p {
+  color: var(--subtext);
+  font-size: 14px;
+}
+
+/* PAKSA NAV MENU KE KANAN */
+.navbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+/* matiin semua efek center */
+.nav-menu {
+  position: static !important;
+  transform: none !important;
+  left: auto !important;
+  right: auto !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 28px;
+}
+
+/* biar nav + search satu baris di kanan */
+.navbar nav {
+  margin-left: auto;
+}
+
+/* ===== NAVBAR FIX FINAL (RAPI & BALANCE) ===== */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+/* LOGO */
+.logo {
+  flex: 1;
+}
+
+/* MENU TENGAH */
+.nav-menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* KANAN */
+.nav-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ===== DETAIL LAYOUT UPGRADE ===== */
+
+.detail-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  padding: 80px 60px;
+}
+
+/* kiri (gambar) */
+.detail-left img {
+  width: 420px;
+  border-radius: 30px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+  transition: 0.3s;
+}
+
+.detail-left img:hover {
+  transform: scale(1.03);
+}
+
+/* kanan */
+.detail-right {
+  max-width: 420px;
+}
+
+/* judul */
+.detail-right h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+/* harga */
+.price {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+/* deskripsi */
+.desc {
+  color: var(--subtext);
+  line-height: 1.7;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.qty button {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  border: none;
+  background: #eef2ff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.qty button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(125,162,255,0.35);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--subtext);
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+/* ===== TOTAL BELANJA ===== */
+.cart-summary {
+  background: white;
+  border-radius: 22px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+}
+
+/* kiri */
+.cart-summary h3 {
+  font-size: 18px;
+  color: var(--subtext);
+}
+
+/* harga */
+#totalHarga {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* tombol checkout */
+.checkout-btn {
+  padding: 14px 28px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(125,162,255,0.35);
+}
+
+.cart-page {
+  max-width: 900px;
+  margin: auto;
+}
+
+.cart-icon {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== CHECKOUT LAYOUT ===== */
+
+.checkout-page {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 80px 20px;
+}
+
+.checkout-left,
+.checkout-right {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+/* input lebih hidup */
+.form input,
+.form select {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f5ff;
+  border: 1px solid transparent;
+  transition: 0.25s;
+}
+
+.form input:focus,
+.form select:focus {
+  background: white;
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 0 3px rgba(125,162,255,0.2);
+}
+
+.checkout-right h3 {
+  margin-bottom: 10px;
+}
+
+.checkout-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* 🔥 ini yang diubah */
+  gap: 15px; /* tambah biar rapi */
+}
+
+/* total harga */
+#totalCheckout {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.form button {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(125,162,255,0.35);
+}
+
+.checkout-left h2 {
+  margin-bottom: 10px;
+}
+
+.checkout-left p {
+  color: var(--subtext);
+  font-size: 14px;
+}
+
+.auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+.auth-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: #eef2ff;
+}
+
+.auth-link {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+.auth-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: #eef2ff;
+}
+
+.auth-link {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ================= LOGIN BUTTON UPGRADE ================= */
+.login-btn {
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* hover effect */
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(125,162,255,0.35);
+}
+
+/* klik effect */
+.login-btn:active {
+  transform: scale(0.96);
+}
+
+/* glow effect */
+.login-btn::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  top: 0;
+  left: -120%;
+  transition: 0.4s;
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+.login-btn {
+  margin-left: 10px;
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+
+.admin-container {
+  max-width: 900px;
+  margin: 100px auto;
+  padding: 20px;
+}
+
+.admin-container h2 {
+  margin-bottom: 20px;
+}
+
+/* FORM */
+.admin-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.admin-form input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.admin-form button {
+  padding: 10px 20px;
+  border: none;
+  background: #7da2ff;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-form button:hover {
+  background: #5f85ff;
+}
+
+/* LIST */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ITEM */
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 15px;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.admin-item img {
+  width: 60px;
+  border-radius: 10px;
+}
+
+/* INFO */
+.admin-item div {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.admin-item h4 {
+  margin: 0;
+}
+
+.admin-item p {
+  margin: 5px 0;
+  color: #777;
+}
+
+/* ACTION BUTTON */
+.admin-item button {
+  margin-left: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* EDIT */
+.admin-item button:first-child {
+  background: #7da2ff;
+  color: white;
+}
+
+.admin-item button:first-child:hover {
+  background: #5f85ff;
+}
+
+/* DELETE */
+.admin-item button:last-child {
+  background: #ff6b6b;
+  color: white;
+}
+
+.admin-item button:last-child:hover {
+  background: #e05555;
+}
+
+.admin-item {
+  transition: 0.2s;
+}
+
+.admin-item:hover {
+  transform: translateY(-2px);
+}
+
+/* BACKGROUND PAGE */
+body {
+  background: #f6f9ff;
+}
+
+/* BUNGKUS ADMIN JADI CARD */
+.admin-container {
+  max-width: 900px;
+  margin: 120px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.admin-form input {
+  background: #f9fbff;
+  border: 1px solid #e5e7eb;
+  transition: 0.2s;
+}
+
+.admin-form input:focus {
+  border-color: #7da2ff;
+  outline: none;
+}
+
+.admin-list {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f9fbff;
+  text-align: center;
+  color: #777;
+}
+
+/* ===== ADMIN BUTTON ===== */
+
+.admin-action {
+  display: flex;
+  gap: 10px;
+}
+
+/* EDIT */
+.btn-edit {
+  background: #7da2ff;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn-edit:hover {
+  background: #5f85ff;
+}
+
+/* DELETE */
+.btn-delete {
+  background: #ff6b6b;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn-delete:hover {
+  background: #e05555;
+}
+
+/* ===== EDIT PRODUK ===== */
+
+.edit-container {
+  max-width: 500px;
+  margin: 60px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* title */
+.edit-container h2 {
+  margin-bottom: 20px;
+}
+
+/* input */
+.edit-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+.edit-container input:focus {
+  border-color: #7da2ff;
+}
+
+/* button */
+.edit-container button {
+  width: 100%;
+  background: #7da2ff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.edit-container button:hover {
+  background: #5f85ff;
+}
+
+/* LABEL */
+.edit-container label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+/* PREVIEW IMAGE */
+.preview-img {
+  width: 100px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.delete-btn {
+  background: #ffe5e5;
+  color: #e53935;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #e53935;
+  color: white;
+  transform: scale(1.05);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+
+.kategori-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 30px;
+  flex-wrap: wrap;
+}
+
+.kategori-bar button {
+  background: #f1f5ff;
+  color: #3b4a6b;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.kategori-bar button:hover {
+  background: #7da2ff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.kategori-bar button.active {
+  background: #7da2ff;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(125, 162, 255, 0.3);
+}
+
+.kategori-bar button {
+  position: relative;
+  overflow: hidden;
+}
+
+.kategori-bar button .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-effect 0.5s linear;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.kategori-bar a {
+  background: #f1f5ff;
+  color: #3b4a6b;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.kategori-bar a:hover {
+  background: #7da2ff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.kategori-bar a.active {
+  background: #7da2ff;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(125, 162, 255, 0.3);
+}
+
