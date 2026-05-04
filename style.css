@@ -1624,3 +1624,125 @@ body {
   box-shadow: 0 4px 12px rgba(125, 162, 255, 0.3);
 }
 
+/* ================= RESPONSIVE ================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .hero img {
+    width: 80%;
+  }
+
+  .produk-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-container {
+    margin: 80px 20px;
+  }
+}
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  /* HERO */
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  /* PRODUK */
+  .produk-container {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 200px;
+  }
+
+  /* KATEGORI */
+  .kategori-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ADMIN */
+  .admin-form {
+    grid-template-columns: 1fr !important;
+  }
+
+  .admin-form button {
+    grid-column: span 1 !important;
+    width: 100%;
+  }
+
+  /* CART */
+  .cart-wrapper {
+    flex-direction: column;
+  }
+
+  .cart-summary {
+    width: 100%;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: auto;
+  }
+
+}
+
+
+/* HP KECIL */
+@media (max-width: 480px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .hero h1 {
+    font-size: 20px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 10px;
+  }
+
+}
