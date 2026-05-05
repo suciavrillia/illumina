@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 /* ================= ROOT ================= */
 :root {
@@ -19,9 +19,34 @@
 }
 
 body {
-  background: linear-gradient(180deg, #f6f9ff, #eef2ff);
+  background: linear-gradient(135deg, #e8edff, #f5f7ff, #ffffff);
   color: var(--text);
   line-height: 1.6;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  background: rgba(125,162,255,0.25);
+  filter: blur(140px);
+  top: -100px;
+  left: -100px;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,182,193,0.2);
+  filter: blur(140px);
+  bottom: -100px;
+  right: -100px;
+  z-index: -1;
 }
 
 /* ================= NAVBAR ================= */
@@ -1392,11 +1417,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* BACKGROUND PAGE */
-body {
-  background: #f6f9ff;
-}
-
 /* BUNGKUS ADMIN JADI CARD */
 .admin-container {
   max-width: 900px;
@@ -1912,3 +1932,584 @@ body {
   }
 
 }
+
+/* ===== KATEGORI UPGRADE ===== */
+
+.kategori-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.kategori-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: rgba(125,162,255,0.15);
+  border-radius: 50%;
+  top: -40px;
+  right: -40px;
+  transition: 0.4s;
+}
+
+.kategori-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+}
+
+.kategori-card:hover::before {
+  transform: scale(1.3);
+}
+
+.kategori-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.kategori-card:hover .kategori-icon {
+  transform: scale(1.1);
+}
+
+.kategori-card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.kategori-card p {
+  font-size: 14px;
+  color: var(--subtext);
+}
+
+.kategori-section {
+  padding: 100px 60px;
+}
+
+/* ===== ABOUT UPGRADE ===== */
+
+.about {
+  max-width: 700px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+  position: relative;
+}
+
+/* aksen kiri biar ga kosong */
+.about::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 5px;
+  height: 60px;
+  background: linear-gradient(180deg, #7da2ff, #5f85ff);
+  border-radius: 10px;
+}
+
+/* judul */
+.about h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+/* text */
+.about p {
+  color: var(--subtext);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.about:hover {
+  transform: translateY(-4px);
+  transition: 0.3s;
+}
+
+/* ===== ABOUT CENTER UPGRADE ===== */
+
+.about {
+  max-width: 700px;
+  margin: 100px auto; /* 🔥 ini bikin tengah */
+  text-align: center;
+
+  background: #ffffff;
+  padding: 50px 40px;
+  border-radius: 28px;
+
+  box-shadow: 0 25px 60px rgba(0,0,0,0.07);
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* glow halus biar ga flat */
+.about::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: rgba(125,162,255,0.15);
+  border-radius: 50%;
+  top: -50px;
+  right: -50px;
+  filter: blur(60px);
+}
+
+/* judul */
+.about h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* garis kecil aesthetic */
+.about h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #7da2ff, #5f85ff);
+  margin: 10px auto 0;
+  border-radius: 10px;
+}
+
+/* text */
+.about p {
+  color: var(--subtext);
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 500px;
+  margin: 15px auto 0;
+}
+
+/* hover halus */
+.about:hover {
+  transform: translateY(-5px);
+}
+
+.checkout-left,
+.checkout-right {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+  transition: 0.3s;
+}
+
+.checkout-left:hover,
+.checkout-right:hover {
+  transform: translateY(-4px);
+}
+
+.form input,
+.form select {
+  padding: 14px;
+  border-radius: 14px;
+  background: #f1f5ff;
+  border: 1px solid transparent;
+  transition: 0.25s;
+}
+
+/* FOCUS EFFECT 🔥 */
+.form input:focus,
+.form select:focus {
+  background: #ffffff;
+  border: 1px solid #7da2ff;
+  box-shadow: 0 0 0 3px rgba(125,162,255,0.2);
+}
+
+.form label {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #64748b;
+}
+
+.checkout-right {
+  background: linear-gradient(135deg, #f8faff, #eef2ff);
+  position: relative;
+}
+
+/* glow halus */
+.checkout-right::before {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(125,162,255,0.2);
+  filter: blur(80px);
+  top: -50px;
+  right: -50px;
+}
+
+#totalCheckout {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.form button {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  border: none;
+
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* shine effect */
+.form button::after {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  top: 0;
+  left: -120%;
+  transition: 0.4s;
+}
+
+.form button:hover::after {
+  left: 100%;
+}
+
+.form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(125,162,255,0.4);
+}
+
+.checkout-page {
+  padding-top: 120px;
+}
+
+/* ===== AUTH FINAL AESTHETIC ===== */
+
+.auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+}
+
+/* CARD */
+.auth-box {
+  width: 100%;
+  max-width: 380px;
+
+  background: #ffffff;
+  padding: 45px 35px;
+  border-radius: 28px;
+
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.auth-box:hover {
+  transform: translateY(-4px);
+}
+
+/* TITLE */
+.auth-box h2 {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #1e293b;
+}
+
+/* SUBTEXT */
+.auth-box p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* INPUT */
+.auth-box input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+
+  border-radius: 14px;
+  border: none;
+  background: #f1f5ff;
+
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+/* FOCUS EFFECT */
+.auth-box input:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #7da2ff;
+}
+
+/* BUTTON */
+.auth-box button {
+  width: 100%;
+  margin-top: 10px;
+
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+.auth-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(125,162,255,0.35);
+}
+
+/* LINK */
+.auth-link {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.auth-link a {
+  color: #7da2ff;
+  font-weight: 500;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== FIX SUMMARY TANPA UBAH HTML ===== */
+
+/* biar isi ga kosong & lebih balance */
+.checkout-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* teks item lebih rapi */
+.checkout-right p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0;
+}
+
+/* kasih garis otomatis sebelum total */
+#totalCheckout {
+  display: block;
+  margin-top: 20px;
+  padding-top: 15px;
+
+  font-size: 28px;
+  font-weight: 700;
+  text-align: right;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+/* label "Total" fake biar ga kosong */
+#totalCheckout::before {
+  content: "Total";
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+/* sedikit rapihin spacing atas */
+.checkout-right h3 {
+  margin-bottom: 10px;
+}
+
+/* ===== SUMMARY CLEAN (NO GRADIENT) ===== */
+
+.checkout-right {
+  background: #ffffff; /* 🔥 hapus gradasi */
+  border-radius: 24px;
+  padding: 30px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+  border: 1px solid #f1f5f9;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* matiin glow sebelumnya */
+.checkout-right::before {
+  display: none;
+}
+
+/* text item */
+.checkout-right p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0;
+}
+
+/* total */
+#totalCheckout {
+  display: block;
+  margin-top: 20px;
+  padding-top: 15px;
+
+  font-size: 28px;
+  font-weight: 700;
+  text-align: right;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+/* label total */
+#totalCheckout::before {
+  content: "Total";
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+/* ===== EDIT PRODUK UPGRADE ===== */
+
+.edit-container {
+  max-width: 550px;
+  margin: 120px auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 24px;
+
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.edit-container h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* LABEL */
+.edit-container label {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* INPUT */
+.edit-container input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+
+  border-radius: 14px;
+  border: none;
+  background: #f1f5ff;
+
+  transition: 0.25s;
+}
+
+/* FOCUS EFFECT */
+.edit-container input:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #7da2ff;
+}
+
+/* PREVIEW GAMBAR */
+.edit-container img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 10px 0 20px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* BUTTON */
+.edit-container button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: none;
+
+  background: linear-gradient(135deg, #7da2ff, #5f85ff);
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.edit-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(125,162,255,0.35);
+}
+
+body {
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+}
+
+/* background section produk */
+.produk {
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+
+.produk-tools select {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+
+  font-size: 14px;
+  color: #334155;
+
+  transition: 0.25s;
+}
+
+.produk-tools select:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.produk-tools select:focus {
+  outline: none;
+  border: 1px solid #7da2ff;
+  box-shadow: 0 0 0 2px rgba(125,162,255,0.2);
+}
+

@@ -9,6 +9,7 @@ include 'check_session.php';
   <meta charset="UTF-8">
   <title>Keranjang - Illumina</title>
   <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
